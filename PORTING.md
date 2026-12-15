@@ -24,9 +24,9 @@ unchanged. This change applies to all version nodes in this copy.
   (last Java-17 line), `deps.oneconfig = "1.11.3"` (sibling `../oneconfig` build
   via Maven Local). No Fabric API pin needed: PolyTime doesn't reference Fabric
   API classes, and OneConfig declares it at runtime.
-- Java target: the build already maps 1.20.4 (`>=1.18`, `<1.20.5`) to **Java 17**,
-  so toolchain/Kotlin target follow automatically. Error Prone checks are skipped
-  on the 17 toolchain (needs a JDK 21+ javac).
+- Java target **21** for this node (retargeted during the first CI builds):
+  OneConfig's `design-ui` 0.1.0 is Java 21 bytecode, so a Java 17 target cannot
+  link it.
 
 ### Source
 
@@ -53,8 +53,8 @@ unchanged. This change applies to all version nodes in this copy.
 ## First-build checklist
 
 1. Publish `../polycompose`, then `../oneconfig` (:minecraft:1.20.4-fabric:publishToMavenLocal).
-2. `./gradlew ":1.20.4:build"` (JDK 21+ for Gradle; node targets Java 17 via the
-   Adoptium toolchain). Stonecutter node name may be `1.20.4-fabric` depending on
+2. `./gradlew ":1.20.4:build"` (JDK 25 for the Gradle daemon in CI; node targets
+   Java 21 via the Adoptium toolchain). Stonecutter node name may be `1.20.4-fabric` depending on
    the loom-back-compat version in use — check `./gradlew projects`.
 3. Confirm Loader `0.16.10` resolves; if Loom refuses 1.20.4, pin an older Loom
    via `loomx.loom_version` in `stonecutter.properties.toml`.
